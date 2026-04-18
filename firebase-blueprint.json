@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user information and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique identifier for the user." },
+        "displayName": { "type": "string", "description": "User's full name." },
+        "email": { "type": "string", "format": "email", "description": "User's email address." },
+        "photoURL": { "type": "string", "format": "uri", "description": "URL to the user's profile picture." },
+        "role": { "type": "string", "enum": ["client", "admin"], "description": "User's role in the system." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the profile was created." }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Inquiry": {
+      "title": "Project Inquiry",
+      "description": "Stores project requests from potential clients.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "UID of the user who made the inquiry." },
+        "name": { "type": "string", "description": "Name of the person inquiring." },
+        "email": { "type": "string", "format": "email", "description": "Email for contact." },
+        "service": { "type": "string", "description": "Type of service requested (e.g., Cinematic Reels, YouTube Editing)." },
+        "brief": { "type": "string", "description": "Details about the project vision." },
+        "status": { "type": "string", "enum": ["pending", "contacted", "completed"], "description": "Status of the inquiry." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the inquiry was submitted." }
+      },
+      "required": ["name", "email", "service", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private user profiles."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "Project inquiries submitted via the contact form."
+    }
+  }
+}
